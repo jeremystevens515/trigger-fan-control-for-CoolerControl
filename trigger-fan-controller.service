@@ -1,0 +1,18 @@
+[Unit]
+Description=Trigger-point fan controller for CoolerControl
+After=coolercontrold.service
+Requires=coolercontrold.service
+
+[Service]
+Type=simple
+# Put your token in an env file instead of inline, e.g.:
+#   /etc/trigger-fan-controller.env containing:
+#   COOLERCONTROL_TOKEN=your-token-here
+EnvironmentFile=-/etc/trigger-fan-controller.env
+ExecStart=/usr/bin/python3 /opt/trigger-fan-controller/trigger_fan_controller.py
+Restart=on-failure
+RestartSec=5
+User=root
+
+[Install]
+WantedBy=multi-user.target
